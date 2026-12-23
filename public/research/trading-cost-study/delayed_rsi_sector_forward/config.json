@@ -1,0 +1,23 @@
+{
+  "signal_start": "2026-12-08",
+  "frozen_utc": "2026-12-08T02:55:17.641041+00:00",
+  "original_config_sha256": "1737579c67a5a4c3aff3cfe6f63a97749217d68a2a57f335a4ad80b3c769becb",
+  "position_scales": {
+    "RSI rule": 1.0,
+    "Daily sector filter": 0.6666666666666666
+  },
+  "additional_entry_delay_sessions": 1,
+  "added_bps_per_side": [
+    3,
+    5
+  ],
+  "primary_added_bps_per_side": 3,
+  "review_after_sessions": 252,
+  "review_after_rsi_closes": 500,
+  "code_sha256": {
+    "forward_delayed_rsi_sector_filter.py": "08b46c3546a36831144c77ce86b333e2ac4ad381124ddc4c59adf1f1391ac801",
+    "stress_rsi_sector_filter.py": "27e670562381d2ded2aabbfee2641d11d45d7b4c897c2d69d029c1b38edf3008",
+    "match_stressed_rsi_drawdown.py": "bcc447f65b539cab70c0651f69afcfdf0b64777eeb176ff37f7ba8269bed0236",
+    "audit_sequence_feasibility.py": "b80fb3522f3d0a53be1a76674baf4e8791823360a1529541262c07532251c771"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "first_evaluation_year": 2021,
+  "last_evaluation_session": "2026-11-30",
+  "training_history_starts": "2016-01-01",
+  "training_window": "Expanding, ending before the last two calendar years before the evaluation year",
+  "validation_years": 2,
+  "folds": "One held-out sector per calendar year. Exclude all its eligible evaluation tickers from training and validation, including earlier rows under other sectors.",
+  "entry_candidates": "Point-in-time members with an RSI-qualified SMA20 reclaim. Generate test signals directly from close-time data without requiring a known outcome.",
+  "daily_filter_target_acceptance": 0.70,
+  "position_scales": {"RSI rule": 1.0, "Daily sector filter": 0.6666666666666666},
+  "delay_sessions": 1,
+  "added_bps_per_side": [3, 5],
+  "execution": "Original ATR exits and shared sizing. Extra fees per dollar traded. Unavailable opening bars cannot fill. If a held bar is unavailable, mark at the last valid close and keep planned risk reserved. Resume bracket execution on the first valid bar, or exit at that open if the holding deadline passed. Report open holdings still missing at the cutoff and stress them at zero recovery.",
+  "valuation": "One continuous account per policy and fee level. Calendar-year drawdowns start at the prior close and overall drawdown uses the continuous path.",
+  "cash": "Lagged three-month Treasury yield proxy, actual days divided by 365."
+}

@@ -1,15 +1,12 @@
 {
   "name": "mudassir-portfolio",
+  "version": "2.0.0",
+  "private": true,
   "type": "module",
-  "version": "1.0.0",
   "scripts": {
-    "dev": "astro dev",
-    "start": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
-  },
-  "dependencies": {
-    "astro": "^4.16.0",
-    "rss-parser": "^3.13.0"
+    "build": "node --check public/app.js && node --check public/books.js && node scripts/build.mjs",
+    "dev": "python3 -m http.server 4321 --bind 127.0.0.1 --directory public",
+    "start": "npm run dev",
+    "preview": "python3 -m http.server 4321 --bind 127.0.0.1 --directory dist"
   }
 }

@@ -1,0 +1,16 @@
+{
+  "calibration_start": "2021-01-04",
+  "calibration_end": "2023-12-29",
+  "evaluation_start": "2024-01-02",
+  "evaluation_end": "2026-11-30",
+  "target_policy": "Half-size RSI when SPY above SMA200",
+  "target_added_bps_per_side": 3,
+  "target_max_drawdown": 0.025189939817744977,
+  "spy_target_weight": 0.11243288418484551,
+  "cash_target_weight": 0.8875671158151545,
+  "rebalance": "First session open each month",
+  "additional_costs_per_side": [
+    3,
+    5
+  ]
+}
