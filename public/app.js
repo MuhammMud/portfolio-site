@@ -315,7 +315,7 @@ const scenes=['The Acropolis above Athens','An oak above the Salinas Valley','A 
 const category=i=>i<starts[1]?0:i<starts[2]?1:2
 const essayArt=[22,16,17,18,19,20,23,24,25,26,27,28,29,30,31,32,33,34]
 scenes.push('An AI shopping assistant','Trade and emerging markets','Stablecoins bridging two financial systems','Card payments at a coffee shop','The ethics of interest','A human and a robot shake hands','The foundations of banking regulation','A feather and a gold card','Paying in installments','Surfing the web','Rent and rewards','Luxury goods in Shanghai','A landscape through the lens')
-scenes.push('A notebook overlooking the hills','A startup takes flight','The power grid behind AI data centers')
+scenes.push('Paul Graham at his computer','A startup takes flight','The power grid behind AI data centers')
 function artIndex(){return category(book)===1?essayArt[book-starts[1]]:category(book)===2?21:(books[book][4]??35)}
 function escapeText(s){return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
 function indexMarkup(){
@@ -344,7 +344,30 @@ if(n!==undefined){e.preventDefault();select(Math.max(first,Math.min(last,n)),tru
 select(book)
 }
 // Draw into the same low-resolution sampling canvas as the landscape sheets.
+function drawPortrait(g,w,h){
+ // Preserve the photograph’s aspect ratio on both character grids.
+ const width=w*cw*100/(h*ch)
+ g.save()
+ g.translate(w/2,0)
+ g.scale(w/width,h/100)
+  const photo=pgPhoto
+  if(!photo.src)photo.src='paul-graham.jpg'
+  if(photo.naturalWidth){
+   const span=Math.min(width,280), height=360
+   const sx=Math.max(0,Math.min(1024-span*height/100,500-span*height/200))
+   const sw=Math.min(1024,height*span/100)
+   g.drawImage(photo,sx,85,sw,height,-span/2,0,span,100)
+   const fade=g.createLinearGradient(-span/2,0,span/2,0)
+   for(const [x,a] of [[0,1],[.16,0],[.84,0],[1,1]])fade.addColorStop(x,'rgba(255,255,255,'+a+')')
+   g.fillStyle=fade;g.fillRect(-span/2,0,span,100)
+   const top=g.createLinearGradient(0,0,0,15)
+   top.addColorStop(0,'white');top.addColorStop(1,'rgba(255,255,255,0)')
+   g.fillStyle=top;g.fillRect(-span/2,0,span,15)
+  }
+ g.restore()
+}
 function readingScene(g,w,h,id){
+ if(id===35)return drawPortrait(g,w,h)
  g.save()
  g.scale(w/400,h/100)
  const ink='#192f49', blue='#407c98', gold='#efa34c', rust='#cd6545'
@@ -360,20 +383,7 @@ function readingScene(g,w,h,id){
   const y=55+j*12+9*Math.sin(x/33+j)+5*Math.cos(x/12)+2*Math.sin(x*1.7)
   rect(x,y,1,100-y,['#c1d9d8','#80abb4',blue][j])
  }
- if(id===35){
-  // Open notebook with a fountain pen.
-  rect(0,90,400,10,ink)
-  for(const direction of [-1,1]){
-   g.save();g.translate(200,0);g.scale(direction,1)
-   shape(ink,0,60,98,48,120,87,0,97)
-   shape('#fff1cd',0,56,28,45,91,43,111,81,30,84,0,91)
-   for(let y=54;y<82;y+=5)shape('#92785f',10,y+3,30,y-3,83,y-5,84,y-4,30,y-2,10,y+4)
-   g.restore()
-  }
-  shape(ink,217,66,261,6,271,11,225,70)
-  shape(gold,217,66,225,70,211,77)
-  shape(rust,246,25,260,7,263,9,249,27)
- }else if(id===36){
+ if(id===36){
   // Launch above the foothills.
   for(let x=0;x<400;x+=8)rect(x,93-7*Math.cos(x/23),8,20,ink)
   shape(gold,190,62,210,62,200,99)
@@ -425,6 +435,8 @@ g.drawImage(im,(k%2*240+1)*sx,(lines[row]+1)*sy,238*sx,(lines[row+1]-lines[row]-
 
 const phoneLayoutQuery=matchMedia('(pointer:coarse) and (max-height:500px) and (orientation:landscape)')
 const canvas=$('canvas'),ctx=canvas.getContext('2d'),imgs=['campus.png','hudson.png','a.png','b.png','projects.png','places.png','roles.png','accenture.png','essays1.png','essays2.png','lake.png'].map(src=>{let im=new Image();im.src=src;im.onload=()=>{if(page)draw()};return im})
+const pgPhoto=new Image()
+pgPhoto.onload=()=>{if(page?.hash==='#bookshelf'&&artIndex()===35)draw()}
 let desktopGrid=false,timer,frame=0,cells=[],cw,ch,w,h,mode
 const gull=document.createElement('canvas')
 gull.setAttribute('aria-hidden','true')
@@ -499,6 +511,18 @@ document.body.classList.toggle('still',paused)
 cancelAnimationFrame(raf);lastTime=null;gull.style.display=distant.style.display="none"
 clearInterval(timer);mode=page.hash==='#bookshelf'?2:(page.hash==='#projects'||page.hash==='#work')?3:scene<4?4:scene-4
 $('#place').textContent=mode===2?scenes[artIndex()]:mode===3?(page.hash==='#work'?workScenes[role]:projectScenes[project]):places[scene];$('#pause').textContent=paused?(page.hash==='#music'?'Resume motion':'Play'):(page.hash==='#music'?'Pause motion':'Pause')
+const portrait=mode===2&&artIndex()===35
+$('#pause').hidden=portrait
+if(portrait){
+ const credit=document.createElement('a')
+ credit.href='https://commons.wikimedia.org/wiki/File:Paul_Graham_programming.jpg'
+ credit.textContent='Gabor Cselle'
+ const license=document.createElement('a')
+ license.href='https://creativecommons.org/licenses/by/2.0/'
+ license.textContent='CC BY 2.0'
+ for(const a of [credit,license]){a.target='_blank';a.rel='noopener noreferrer'}
+ $('#place').replaceChildren('Paul Graham · ASCII from ',credit,' · ',license)
+}
  canvas.style.height="";if(page.hash==="#home"||mode===3)canvas.style.height=Math.max(mode>=2?165:205,Math.min(canvas.clientHeight,innerHeight-$("header").offsetHeight-$("figcaption").offsetHeight-7))+"px";let W=canvas.clientWidth,H=canvas.clientHeight,d=Math.max(W<700?3:2,devicePixelRatio)
 desktopGrid=W>750 && !phoneLayoutQuery.matches
 if(desktopGrid)d=Math.ceil(d)
@@ -544,7 +568,7 @@ paint(cell,false)
 if(seed<.11||mode===1&&y>h*.69&&seed<.38)cells.push(cell)
 }
 if(mode===4&&scene===2){gull.style.display=distant.style.display="block";fly(performance.now())}
-if(!paused)timer=setInterval(tick,155)
+if(!portrait&&!paused)timer=setInterval(tick,155)
 }
 function paint([x,y,color,glyph],alt){ctx.fillStyle=color;ctx.fillText(alt?'+':glyph,x,desktopGrid?y+5.5:y,cw)}
 function tick(){if(document.hidden)return;frame++

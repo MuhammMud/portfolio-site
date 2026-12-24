@@ -21,7 +21,9 @@ When changing a versioned script, update its query string in `public/index.html`
 Edit [public/books.js](public/books.js) and insert a line before the closing bracket. For example, replace the placeholders in this row and leave the trailing comma.
 
 ```js
-  ["Title", "Author", "https://example.com/book", "finished", 35],
+  ["Title", "Author", "https://example.com/book", "finished", 36],
 ```
 
-The last number selects an ASCII scene. Use 35 for a notebook, 36 for a rocket or 37 for a data center. Keep that number with the book if you reorder the list. The Essays tab is for Muhammad’s own writing. Bump the books.js version in public/index.html when updating the list.
+The last number selects an ASCII scene. Use 35 for Paul Graham, 36 for a rocket or 37 for a data center. Choose an existing scene that suits the book. Keep that number with the book if you reorder the list. The Essays tab is for Muhammad’s own writing. Bump the books.js version in public/index.html when updating the list.
+
+The Paul Graham ASCII portrait uses [Paul Graham programming](https://commons.wikimedia.org/wiki/File:Paul_Graham_programming.jpg) by Gabor Cselle, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). The browser crops, fades and renders the photograph as text.

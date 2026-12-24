@@ -1,4 +1,4 @@
-// Title, author, link, reading status, scene ID. Use 35 for the notebook.
+// Title, author, link, reading status, scene ID. Use 35 for Paul Graham.
 const books = [
   ["Republic", "Plato", "https://hardcover.app/books/republic", "finished", 0],
   ["East of Eden", "John Steinbeck", "https://hardcover.app/books/east-of-eden", "finished", 1],
