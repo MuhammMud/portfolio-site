@@ -315,10 +315,11 @@ const scenes=['The Acropolis above Athens','An oak above the Salinas Valley','A 
 const category=i=>i<starts[1]?0:i<starts[2]?1:2
 const essayArt=[22,16,17,18,19,20,23,24,25,26,27,28,29,30,31,32,33,34]
 scenes.push('An AI shopping assistant','Trade and emerging markets','Stablecoins bridging two financial systems','Card payments at a coffee shop','The ethics of interest','A human and a robot shake hands','The foundations of banking regulation','A feather and a gold card','Paying in installments','Surfing the web','Rent and rewards','Luxury goods in Shanghai','A landscape through the lens')
-function artIndex(){return category(book)===1?essayArt[book-starts[1]]:category(book)===2?21:book}
+scenes.push('A notebook overlooking the hills','A startup takes flight','The power grid behind AI data centers')
+function artIndex(){return category(book)===1?essayArt[book-starts[1]]:category(book)===2?21:(books[book][4]??35)}
 function escapeText(s){return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
 function indexMarkup(){
-return '<div class="cats" role="group" aria-label="Browse by category">'+categories.map(c=>'<button>'+c+'</button>').join('')+'</div><div class="list" role="region" aria-label="Bookshelf index">'+catalogue.map(([title,a,,date],i)=>{const t=escapeText(title);return '<button class="entry" aria-label="'+t+' — '+a+'"><span>'+String(i-starts[category(i)]+1).padStart(2,'0')+'</span><span><b>'+t+'</b> <em>'+(category(i)===1?date:i===2?'Arvind Narayanan et al.':a)+'</em></span></button>'}).join('')+'</div><div class="access"><a target="_blank" rel="noopener noreferrer" id="open"></a></div>'
+return '<div class="cats" role="group" aria-label="Browse by category">'+categories.map(c=>'<button>'+c+'</button>').join('')+'</div><div class="list" role="region" aria-label="Bookshelf index">'+catalogue.map(([title,a,,date],i)=>{const t=escapeText(title);return '<button class="entry" aria-label="'+t+' — '+a+'"><span>'+String(i-starts[category(i)]+1).padStart(2,'0')+'</span><span><b>'+t+'</b> <em>'+(category(i)===1?date:books[i]?.[4]===2?'Arvind Narayanan et al.':a)+'</em></span></button>'}).join('')+'</div><div class="access"><a target="_blank" rel="noopener noreferrer" id="open"></a></div>'
 }
 function bindShelf(){
 const list=$('.list'),rows=[...list.children],tabs=[...$('.cats').children]
@@ -342,8 +343,69 @@ if(n!==undefined){e.preventDefault();select(Math.max(first,Math.min(last,n)),tru
 }})
 select(book)
 }
+// Draw into the same low-resolution sampling canvas as the landscape sheets.
+function readingScene(g,w,h,id){
+ g.save()
+ g.scale(w/400,h/100)
+ const ink='#192f49', blue='#407c98', gold='#efa34c', rust='#cd6545'
+ function rect(x,y,a,b,c){g.fillStyle=c;g.fillRect(x,y,a,b)}
+ function shape(c,...points){
+  g.fillStyle=c;g.beginPath()
+  for(let i=0;i<points.length;i+=2)g.lineTo(points[i],points[i+1])
+  g.closePath();g.fill()
+ }
+ function sun(x,y,r){g.fillStyle='#ffd380';g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()}
+ sun(id===36?112:300,33,16)
+ for(let j=0;j<3;j++)for(let x=0;x<400;x++){
+  const y=55+j*12+9*Math.sin(x/33+j)+5*Math.cos(x/12)+2*Math.sin(x*1.7)
+  rect(x,y,1,100-y,['#c1d9d8','#80abb4',blue][j])
+ }
+ if(id===35){
+  // Open notebook with a fountain pen.
+  rect(0,90,400,10,ink)
+  for(const direction of [-1,1]){
+   g.save();g.translate(200,0);g.scale(direction,1)
+   shape(ink,0,60,98,48,120,87,0,97)
+   shape('#fff1cd',0,56,28,45,91,43,111,81,30,84,0,91)
+   for(let y=54;y<82;y+=5)shape('#92785f',10,y+3,30,y-3,83,y-5,84,y-4,30,y-2,10,y+4)
+   g.restore()
+  }
+  shape(ink,217,66,261,6,271,11,225,70)
+  shape(gold,217,66,225,70,211,77)
+  shape(rust,246,25,260,7,263,9,249,27)
+ }else if(id===36){
+  // Launch above the foothills.
+  for(let x=0;x<400;x+=8)rect(x,93-7*Math.cos(x/23),8,20,ink)
+  shape(gold,190,62,210,62,200,99)
+  shape(rust,179,70,182,53,200,38,218,53,221,70,200,60)
+  shape(ink,190,63,188,32,192,18,200,6,208,18,212,32,210,63)
+  shape('#a9dce4',193,56,192,30,200,12,208,30,207,56)
+  sun(200,34,5)
+  for(let i=0;i<9;i++)for(const sign of [-1,1]){
+   g.fillStyle=i%2?'#ddd7c9':'#b9c9ce';g.beginPath()
+   g.arc(200+sign*i*11,92+6*Math.cos(i*2),11+i,0,Math.PI*2);g.fill()
+  }
+ }else{
+  // Data center and power lines.
+  for(const x of [40,318]){
+   for(const sign of [-1,1]){
+    shape(ink,x,9,x+sign*20,100,x+sign*16,100,x,22)
+    for(let y=28;y<85;y+=15)shape(ink,x-sign*y/6,y,x+sign*y/6,y+15,x+sign*y/6,y+17,x-sign*y/6,y+2)
+   }
+   for(let y=22;y<45;y+=13)rect(x-21,y,42,2,ink)
+  }
+  for(let x=0;x<400;x++)for(const offset of [0,13])rect(x,22+offset+20*Math.sin((x-40)*Math.PI/278),1,1.4,ink)
+  for(let i=0;i<8;i++){
+   let x=92+25*i,y=50+Math.abs(4-i)*4
+   rect(x,y,24,60,ink);rect(x,y,24,3,blue)
+   for(let k=y+7;k<100;k+=6){rect(x+3,k,14,2,blue);rect(x+19,k,2,2,k%4?gold:'#7fffd4')}
+  }
+ }
+ g.restore()
+}
 function artwork(g,w,h){
 const art=artIndex()
+if(art>=35)return readingScene(g,w,h,art)
 if(art>=22){
 const second=art>=29,im=imgs[second?9:8]
 if(!im.naturalWidth)return

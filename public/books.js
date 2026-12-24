@@ -1,1 +1,22 @@
-const books=[["Republic","Plato","https://hardcover.app/books/republic","finished"],["East of Eden","John Steinbeck","https://hardcover.app/books/east-of-eden","finished"],["Bitcoin and Cryptocurrency Technologies: A Comprehensive Introduction","Arvind Narayanan, Joseph Bonneau, Edward Felten, Andrew Miller, Steven Goldfeder","https://hardcover.app/books/bitcoin-and-cryptocurrency-technologies","finished"],["Payments Systems in the U.S.","Scott Loftesness, Carol Coye Benson","https://hardcover.app/books/payments-systems-in-the-us","finished"],["The Anatomy of the Swipe: Making Money Move","Ahmed Siddiqui","https://hardcover.app/books/the-anatomy-of-the-swipe","finished"],["A Tale of Two Cities","Charles Dickens","https://hardcover.app/books/a-tale-of-two-cities","finished"],["Al-Ghazali's Adapted Summary of Ihya Ulum al-Din","Abu Hamid al-Ghazali","https://hardcover.app/books/al-ghazalis-adapted-summary-of-ihya-ulum-al-din","finished"],["The incoherence of the philosophers","Abu Hamid al-Ghazali","https://hardcover.app/books/the-incoherence-of-the-philosophers","finished"],["The Great Gatsby","F. Scott Fitzgerald","https://hardcover.app/books/the-great-gatsby","finished"],["Percy Jackson 1-5 / The Demigod Files","Rick Riordan","https://hardcover.app/books/percy-jackson-1-5-the-demigod-files","finished"],["Harry Potter: The Complete Collection","J.K. Rowling","https://hardcover.app/books/harry-potter-the-complete-collection","finished"],["The Picture of Dorian Gray","Oscar Wilde","https://hardcover.app/books/the-picture-of-dorian-gray","finished"],["The Prince","Niccolò Machiavelli","https://hardcover.app/books/the-prince","finished"],["Around the World in Eighty Days","Jules Verne","https://hardcover.app/books/around-the-world-in-eighty-days","finished"],["The Death of Ivan Ilych and Other Stories","Leo Tolstoy","https://hardcover.app/books/the-death-of-ivan-ilych-and-other-stories","finished"],["Notes from Underground","Fyodor Dostoevsky","https://hardcover.app/books/notes-from-underground","finished"]]
+// Title, author, link, reading status, scene ID. Use 35 for the notebook.
+const books = [
+  ["Republic", "Plato", "https://hardcover.app/books/republic", "finished", 0],
+  ["East of Eden", "John Steinbeck", "https://hardcover.app/books/east-of-eden", "finished", 1],
+  ["Bitcoin and Cryptocurrency Technologies: A Comprehensive Introduction", "Arvind Narayanan, Joseph Bonneau, Edward Felten, Andrew Miller, Steven Goldfeder", "https://hardcover.app/books/bitcoin-and-cryptocurrency-technologies", "finished", 2],
+  ["Payments Systems in the U.S.", "Scott Loftesness, Carol Coye Benson", "https://hardcover.app/books/payments-systems-in-the-us", "finished", 3],
+  ["The Anatomy of the Swipe: Making Money Move", "Ahmed Siddiqui", "https://hardcover.app/books/the-anatomy-of-the-swipe", "finished", 4],
+  ["A Tale of Two Cities", "Charles Dickens", "https://hardcover.app/books/a-tale-of-two-cities", "finished", 5],
+  ["Al-Ghazali's Adapted Summary of Ihya Ulum al-Din", "Abu Hamid al-Ghazali", "https://hardcover.app/books/al-ghazalis-adapted-summary-of-ihya-ulum-al-din", "finished", 6],
+  ["The incoherence of the philosophers", "Abu Hamid al-Ghazali", "https://hardcover.app/books/the-incoherence-of-the-philosophers", "finished", 7],
+  ["The Great Gatsby", "F. Scott Fitzgerald", "https://hardcover.app/books/the-great-gatsby", "finished", 8],
+  ["Percy Jackson 1-5 / The Demigod Files", "Rick Riordan", "https://hardcover.app/books/percy-jackson-1-5-the-demigod-files", "finished", 9],
+  ["Harry Potter: The Complete Collection", "J.K. Rowling", "https://hardcover.app/books/harry-potter-the-complete-collection", "finished", 10],
+  ["The Picture of Dorian Gray", "Oscar Wilde", "https://hardcover.app/books/the-picture-of-dorian-gray", "finished", 11],
+  ["The Prince", "Niccolò Machiavelli", "https://hardcover.app/books/the-prince", "finished", 12],
+  ["Around the World in Eighty Days", "Jules Verne", "https://hardcover.app/books/around-the-world-in-eighty-days", "finished", 13],
+  ["The Death of Ivan Ilych and Other Stories", "Leo Tolstoy", "https://hardcover.app/books/the-death-of-ivan-ilych-and-other-stories", "finished", 14],
+  ["Notes from Underground", "Fyodor Dostoevsky", "https://hardcover.app/books/notes-from-underground", "finished", 15],
+  ["Essays", "Paul Graham", "https://paulgraham.com/articles.html", "finished", 35],
+  ["Zero to One", "Peter Thiel with Blake Masters", "https://www.penguinrandomhouse.com/books/234730/zero-to-one-by-peter-thiel-with-blake-masters/9780804139304/", "finished", 36],
+  ["Empire of AI", "Karen Hao", "https://www.penguinrandomhouse.com/books/743569/empire-of-ai-by-karen-hao/9780593657522/", "finished", 37],
+]
