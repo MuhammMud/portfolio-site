@@ -316,6 +316,7 @@ const category=i=>i<starts[1]?0:i<starts[2]?1:2
 const essayArt=[22,16,17,18,19,20,23,24,25,26,27,28,29,30,31,32,33,34]
 scenes.push('An AI shopping assistant','Trade and emerging markets','Stablecoins bridging two financial systems','Card payments at a coffee shop','The ethics of interest','A human and a robot shake hands','The foundations of banking regulation','A feather and a gold card','Paying in installments','Surfing the web','Rent and rewards','Luxury goods in Shanghai','A landscape through the lens')
 scenes.push('Paul Graham at his computer','A startup takes flight','The power grid behind AI data centers')
+scenes.push('Two lines of equal length','Guanabara Bay, Rio de Janeiro','Feynman’s safecracking days at Los Alamos')
 function artIndex(){return category(book)===1?essayArt[book-starts[1]]:category(book)===2?21:(books[book][4]??35)}
 function escapeText(s){return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
 function indexMarkup(){
@@ -366,7 +367,70 @@ function drawPortrait(g,w,h){
   }
  g.restore()
 }
+function bookVignette(g,w,h,id){
+ const span=w*cw*100/(h*ch),edge=span/2
+ const ink='#183249',gold='#efac49',rust='#c45b37',teal='#337884'
+ g.save();g.translate(w/2,0);g.scale(w/span,h/100)
+ function disc(x,y,r,c){
+  g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,2*Math.PI);g.fill()
+ }
+ function line(c,size,x,y,u,v){
+  g.strokeStyle=c;g.lineWidth=size;g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.stroke()
+ }
+ if(id===38){
+  // Müller-Lyer illusion. The horizontal strokes are exactly equal.
+  const a=Math.min(58,edge-21)
+  for(const sign of [-1,1]){
+   const y=47+sign*19
+   line(ink,4,-a,y,a,y)
+   for(const side of [-1,1])for(const dy of [-13,13])
+    line(sign<0?rust:teal,4,side*a,y,side*(a+sign*14),y+dy)
+  }
+  for(let x=-Math.ceil(edge);x<edge;x+=5)
+   line(ink,1.4,x,100,x,100-(x%25?6:13))
+ }else if(id===39){
+  // Guanabara Bay, with Sugarloaf and a sailing boat.
+  disc(-36,28,16,'#ffca73')
+  for(let x=-Math.ceil(edge);x<=edge;x++){
+   const y=52+8*Math.sin(x/19)+4*Math.sin(x/8)
+   line('#9ebeb9',1.2,x,y,x,70)
+   const cliff=66-50*Math.exp(-Math.pow((x-28)/17,4))-13*Math.cos(x/24)+Math.sin(x*3)
+   line(teal,1.2,x,cliff,x,71)
+   if(cliff<60)line(ink,1.2,x,cliff+(43-x)*1.3+6,x,71)
+  }
+  g.fillStyle='#7eacb2';g.fillRect(-edge,70,span,30)
+  for(let i=0;i<200;i++){
+   const x=edge*Math.sin(i*13),y=71+i*7%30
+   line(Math.abs(x+36)<10?gold:i%2?teal:'#c7ded9',1,x,y,x+4+i%7,y)
+  }
+  line(ink,1.6,-9,39,-9,82)
+  for(let y=44;y<76;y++){
+   line('#fff2ce',1.4,-11,y,-11-(y-44)*.58,y)
+   line(rust,1.4,-7,y,-7+(y-44)*.44,y)
+  }
+  line(ink,5,-31,81,11,81);line(ink,4,-27,85,6,85)
+ }else{
+  // A combination lock set into a steel safe.
+  for(let x=-Math.ceil(edge);x<=edge;x++){
+   const y=29+6*Math.cos(x/18)
+   line('#91acb8',1.2,x,y,x,100)
+   line(teal,1.2,x,y+6,x,100)
+  }
+  for(const side of [-1,1])for(let x=58;x<edge;x+=38){
+   disc(x*side,52,4,ink);disc(x*side,51,2,'#b6d2d5')
+   line(ink,2,x*side,76,(x+30)*side,76)
+  }
+  for(const [r,c] of [[48,ink],[44,gold],[41,ink],[27,'#b6d2d5'],[23,teal],[16,ink]])disc(0,53,r,c)
+  for(let i=0;i<40;i++){
+   const a=i*Math.PI/20,x=Math.cos(a),y=Math.sin(a),r=i%5?35:30
+   line(i%5?'#cce3de':gold,2,r*x,53+r*y,39*x,53+39*y)
+  }
+  line(gold,4,0,53,10,43);disc(0,53,4,gold)
+ }
+ g.restore()
+}
 function readingScene(g,w,h,id){
+ if(id>=38)return bookVignette(g,w,h,id)
  if(id===35)return drawPortrait(g,w,h)
  g.save()
  g.scale(w/400,h/100)

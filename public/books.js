@@ -19,4 +19,7 @@ const books = [
   ["Essays", "Paul Graham", "https://paulgraham.com/articles.html", "finished", 35],
   ["Zero to One", "Peter Thiel with Blake Masters", "https://www.penguinrandomhouse.com/books/234730/zero-to-one-by-peter-thiel-with-blake-masters/9780804139304/", "finished", 36],
   ["Empire of AI", "Karen Hao", "https://www.penguinrandomhouse.com/books/743569/empire-of-ai-by-karen-hao/9780593657522/", "finished", 37],
+  ["Thinking, Fast and Slow","Daniel Kahneman","https://us.macmillan.com/books/9780374533557/thinkingfastandslow/","finished",38],
+  ["The Posthumous Memoirs of Brás Cubas","Machado de Assis","https://www.penguinrandomhouse.com/books/618216/the-posthumous-memoirs-of-bras-cubas-by-machado-de-assis-translated-with-an-introduction-and-notes-by-flora-thomson-deveaux-foreword-by-dave-eggers/","finished",39],
+  ["“Surely You’re Joking, Mr. Feynman!”","Richard P. Feynman","https://www.penguin.co.uk/books/354126/surely-youre-joking-mr-feynman-by-feynman-richard-p/9781448181476","finished",40],
 ]
